@@ -3,559 +3,441 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07110e">
 <title>SATYA | Digital Trust Platform</title>
-
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #07110e;
-  color: #e8f5ee;
-  min-height: 100vh;
-}
-
-header {
-  padding: 22px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #1b3429;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: #52f59a;
-}
-
-.logo span {
-  color: white;
-}
-
-nav a {
-  color: #b6cabe;
-  text-decoration: none;
-  margin-left: 20px;
-  font-size: 14px;
-}
-
-.hero {
-  text-align: center;
-  padding: 65px 20px 35px;
-}
-
-.tag {
-  color: #52f59a;
-  border: 1px solid #245e40;
-  display: inline-block;
-  padding: 8px 15px;
-  border-radius: 30px;
-  font-size: 12px;
-}
-
-h1 {
-  font-size: clamp(38px, 7vw, 65px);
-  margin: 23px 0 15px;
-}
-
-h1 span {
-  color: #52f59a;
-}
-
-.hero p {
-  color: #a9beb2;
-  max-width: 600px;
-  margin: auto;
-  line-height: 1.7;
-}
-
-.scanner {
-  background: #101e18;
-  border: 1px solid #28533d;
-  border-radius: 18px;
-  max-width: 720px;
-  padding: 28px;
-  margin: 25px auto;
-  width: 90%;
-}
-
-.scanner label {
-  display: block;
-  margin-bottom: 13px;
-  font-weight: bold;
-}
-
-.input-row {
-  display: flex;
-  gap: 10px;
-}
-
-input {
-  min-width: 0;
-  flex: 1;
-  padding: 16px;
-  background: #07110e;
-  color: white;
-  border: 1px solid #345b46;
-  border-radius: 9px;
-  outline: none;
-}
-
-button {
-  background: #52f59a;
-  border: 0;
-  padding: 15px 23px;
-  border-radius: 9px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #30d87b;
-}
-
-.hint {
-  color: #81988a;
-  font-size: 12px;
-  margin-top: 12px;
-}
-
-.result {
-  display: none;
-  max-width: 720px;
-  width: 90%;
-  margin: 20px auto;
-  padding: 25px;
-  background: #101e18;
-  border: 1px solid #28533d;
-  border-radius: 16px;
-}
-
-.score {
-  font-size: 48px;
-  font-weight: bold;
-  color: #52f59a;
-  margin: 12px 0;
-}
-
-.status {
-  display: inline-block;
-  padding: 8px 13px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: bold;
-  margin-bottom: 15px;
-}
-
-.reasons {
-  margin: 18px 0;
-  line-height: 1.8;
-  color: #c1d4c8;
-}
-
-.result h3 {
-  margin-bottom: 10px;
-}
-
-.advice {
-  padding: 15px;
-  border-radius: 10px;
-  background: #1a3024;
-  line-height: 1.6;
-}
-
-.section {
-  padding: 50px 7%;
-  text-align: center;
-}
-
-.section h2 {
-  font-size: 30px;
-  margin-bottom: 12px;
-}
-
-.section p {
-  color: #a9beb2;
-  line-height: 1.7;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 18px;
-  margin-top: 28px;
-}
-
-.card {
-  background: #101e18;
-  border: 1px solid #234331;
-  padding: 23px;
-  border-radius: 14px;
-  text-align: left;
-}
-
-.card h3 {
-  color: #52f59a;
-  margin-bottom: 12px;
-}
-
-.card p {
-  font-size: 14px;
-}
-
-footer {
-  border-top: 1px solid #1b3429;
-  padding: 25px;
-  text-align: center;
-  color: #82998b;
-  font-size: 13px;
-}
-
-@media(max-width:550px) {
-  nav {
-    display: none;
-  }
-
-  .input-row {
-    flex-direction: column;
-  }
-
-  button {
-    width: 100%;
-  }
-
-  .hero {
-    padding-top: 45px;
-  }
-}
+:root{--bg:#07110e;--panel:#101e18;--panel2:#17271e;--text:#e8f5ee;--muted:#a9beb2;--green:#52f59a;--border:#28533d;--input:#07110e;--shadow:0 12px 35px #0003}
+body.light{--bg:#f2f8f4;--panel:#fff;--panel2:#e8f2eb;--text:#14251b;--muted:#52675a;--green:#087c43;--border:#c5d9cb;--input:#f7fbf8;--shadow:0 12px 35px #173c2412}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .2s,color .2s}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border);padding:16px 6%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font-size:25px;font-weight:800;color:var(--green);white-space:nowrap}.logo span{color:var(--text)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-size:13px;color:var(--muted);text-decoration:none}nav a:hover{color:var(--green)}
+.header-actions{display:flex;gap:8px}.btn,.small-btn{border:0;border-radius:9px;padding:12px 16px;font-weight:700;cursor:pointer}
+.btn{background:var(--green);color:#062014}.btn:hover{filter:brightness(.92)}.small-btn{background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:9px 12px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.hero{text-align:center;padding:65px 20px 34px}.tag{display:inline-block;border:1px solid var(--border);color:var(--green);border-radius:30px;padding:8px 14px;font-size:12px}
+h1{font-size:clamp(38px,7vw,65px);margin:22px 0 14px}h1 span{color:var(--green)}
+.hero p,.section>p{max-width:680px;margin:auto;color:var(--muted);line-height:1.7}
+.section{padding:44px 6%;text-align:center}.section h2{font-size:29px;margin-bottom:10px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:24px;box-shadow:var(--shadow)}
+.scanner,.result,.dashboard{width:min(900px,90%);margin:22px auto}
+label{display:block;font-weight:700;margin-bottom:10px}
+input,textarea,select{width:100%;min-width:0;background:var(--input);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:14px;font:inherit}
+textarea{min-height:112px;resize:vertical}
+.input-row{display:flex;gap:10px}.input-row .btn{white-space:nowrap}
+.hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px}
+.result{display:none}.result-url{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.score-area{display:flex;justify-content:center;padding:24px 0}
+.ring{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--ring-color) var(--progress),var(--panel2) 0)}
+.ring:before{content:"";position:absolute;width:158px;height:158px;border-radius:50%;background:var(--panel)}
+.ring-content{position:relative;text-align:center}.ring-number{font-size:39px;font-weight:800;color:var(--ring-color)}.ring-label{font-size:11px;color:var(--muted);margin-top:4px}
+.center{text-align:center}.status{display:inline-block;border-radius:30px;background:var(--panel2);padding:8px 14px;font-size:13px;font-weight:800;margin-bottom:16px}
+.result h3{margin:12px 0}.reasons{line-height:1.8;color:var(--muted);margin:12px 0}.advice{background:var(--panel2);border-radius:10px;padding:15px;line-height:1.65}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}.stat{background:var(--panel2);padding:17px;border-radius:12px}.stat strong{display:block;font-size:27px;color:var(--green);margin-bottom:5px}.stat span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:17px;margin-top:24px;text-align:left}
+.tool h3,.card h3{color:var(--green);margin-bottom:14px}.tool .btn{margin-top:12px}
+.output{display:none;background:var(--panel2);padding:14px;border-radius:10px;margin-top:13px;line-height:1.65;overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px;margin-top:25px;text-align:left}
+.card{background:var(--panel);border:1px solid var(--border);padding:21px;border-radius:13px}.card p{font-size:14px;line-height:1.7;color:var(--muted)}
+.history-item{padding:14px 0;border-bottom:1px solid var(--border);text-align:left;overflow-wrap:anywhere}.history-item:last-child{border:0}
+.history-item strong{display:block;margin-bottom:5px}.history-item small{color:var(--muted)}
+footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+.hidden{display:none!important}.muted{color:var(--muted)}
+@media(max-width:720px){header{padding:13px 4%;flex-wrap:wrap}nav{order:3;width:100%;justify-content:center;gap:13px}.hero{padding-top:45px}.scanner,.result,.dashboard{width:92%}}
+@media(max-width:520px){.input-row{flex-direction:column}.input-row .btn{width:100%}.panel{padding:18px}.stats{grid-template-columns:1fr}.section{padding:38px 5%}}
+@media print{header,nav,.hero,.scanner,.tools-section,.awareness-section,.dashboard,footer,.actions{display:none!important}body{background:white;color:black}.result{display:block!important;width:100%;border:0;box-shadow:none}.panel{box-shadow:none}}
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="logo">◈ SATYA<span>.</span></div>
-
   <nav>
-    <a href="#scanner">Scanner</a>
-    <a href="#awareness">Awareness</a>
-    <a href="#about">About</a>
+    <a href="#scanner" data-en="Scanner" data-np="लिङ्क जाँच">Scanner</a>
+    <a href="#tools" data-en="Security Tools" data-np="सुरक्षा उपकरण">Security Tools</a>
+    <a href="#awareness" data-en="Awareness" data-np="सचेतना">Awareness</a>
+    <a href="#history" data-en="History" data-np="इतिहास">History</a>
   </nav>
+  <div class="header-actions">
+    <button class="small-btn" id="languageButton" onclick="toggleLanguage()">नेपाली</button>
+    <button class="small-btn" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+  </div>
 </header>
 
 <section class="hero">
-
-  <div class="tag">
-    🇳🇵 MADE FOR A SAFER DIGITAL NEPAL
-  </div>
-
-  <h1>
-    Think Before<br>
-    <span>You Trust.</span>
-  </h1>
-
-  <p>
-    Protect yourself from suspicious websites, fake job
-    offers and online scams. Check a link before you trust it.
-  </p>
-
+  <div class="tag">🇳🇵 MADE FOR A SAFER DIGITAL NEPAL</div>
+  <h1>Think Before<br><span>You Trust.</span></h1>
+  <p id="heroText">Protect yourself from suspicious websites, fake job offers and online scams. Check a link before you trust it.</p>
 </section>
 
-<section class="scanner" id="scanner">
-
-  <label>🔍 Check a suspicious website URL</label>
-
+<section class="panel scanner" id="scanner">
+  <label for="urlInput" data-en="🔍 Check a suspicious website URL" data-np="🔍 शङ्कास्पद वेबसाइटको लिङ्क जाँच गर्नुहोस्">🔍 Check a suspicious website URL</label>
   <div class="input-row">
-
-    <input
-      id="urlInput"
-      type="text"
-      placeholder="https://example.com"
-      autocomplete="off"
-    >
-
-    <button onclick="scanURL()">
-      SCAN NOW →
-    </button>
-
+    <input id="urlInput" type="text" placeholder="https://example.com" autocomplete="off">
+    <button class="btn" onclick="scanURL()" data-en="SCAN NOW →" data-np="अहिले जाँच्नुहोस् →">SCAN NOW →</button>
   </div>
-
-  <p class="hint">
-    Demo analysis runs in your browser. Do not enter
-    passwords or personal information.
-  </p>
-
+  <p class="hint" data-en="Browser-based demo analysis. Never enter passwords, OTPs or personal information." data-np="यो ब्राउजरमा चल्ने प्रारम्भिक जाँच हो। पासवर्ड, OTP वा व्यक्तिगत विवरण नहाल्नुहोस्।">Browser-based demo analysis. Never enter passwords, OTPs or personal information.</p>
 </section>
 
-<section class="result" id="result">
-
-  <h3>Website Analysis Report</h3>
-
-  <p id="checkedURL"
-     style="color:#9eb5a5;word-break:break-all">
-  </p>
-
-  <div class="score" id="score">--/100</div>
-
-  <div class="status" id="status">
-    ANALYZING
+<section class="panel result" id="result" aria-live="polite">
+  <h3 data-en="Website Analysis Report" data-np="वेबसाइट जाँच प्रतिवेदन">Website Analysis Report</h3>
+  <p class="result-url" id="checkedURL"></p>
+  <div class="score-area">
+    <div class="ring" id="riskRing" style="--progress:0%;--ring-color:#52f59a">
+      <div class="ring-content">
+        <div class="ring-number" id="score">0</div>
+        <div class="ring-label">RISK SCORE / 100</div>
+      </div>
+    </div>
   </div>
-
-  <h3>Trust Signals & Warning Signs</h3>
-
+  <div class="center"><div class="status" id="status">NOT SCANNED</div></div>
+  <h3 data-en="Warning Signs" data-np="चेतावनीका सङ्केतहरू">Warning Signs</h3>
   <div class="reasons" id="reasons"></div>
-
   <div class="advice" id="advice"></div>
-
-  <p style="font-size:11px;color:#81988a;margin-top:15px">
-    This is an automated heuristic assessment, not a guarantee
-    that a website is safe or fraudulent.
-  </p>
-
+  <div class="actions">
+    <button class="btn" onclick="copyReport()" data-en="COPY REPORT" data-np="प्रतिवेदन कपी">COPY REPORT</button>
+    <button class="small-btn" onclick="downloadReport()" data-en="DOWNLOAD TXT" data-np="TXT डाउनलोड">DOWNLOAD TXT</button>
+    <button class="small-btn" onclick="window.print()" data-en="PRINT / SAVE PDF" data-np="प्रिन्ट / PDF">PRINT / SAVE PDF</button>
+  </div>
+  <p class="hint">SATYA uses heuristic indicators. A low score does not guarantee that a website is safe, and a high score is not proof of fraud.</p>
 </section>
 
-<section class="section" id="awareness">
-
-  <h2>Stay Alert. Stay Safe.</h2>
-
-  <p>
-    Know the common digital threats affecting people in Nepal.
-  </p>
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>💼 Fake Job Offers</h3>
-      <p>
-        Be careful with jobs promising guaranteed visas,
-        high salaries or employment after advance payments.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>🛒 Online Shopping Fraud</h3>
-      <p>
-        Check seller identity, reviews and payment conditions
-        before ordering products online.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>🏦 Banking Scams</h3>
-      <p>
-        Never share OTPs, PINs or banking passwords through
-        suspicious links or messages.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>🎁 Fake Offers</h3>
-      <p>
-        Be suspicious of unexpected prizes, free gifts
-        and urgent payment requests.
-      </p>
-    </div>
-
+<section class="dashboard section">
+  <h2 data-en="Your Safety Dashboard" data-np="तपाईंको सुरक्षा ड्यासबोर्ड">Your Safety Dashboard</h2>
+  <p data-en="A summary of scans saved in this browser only." data-np="यस ब्राउजरमा सुरक्षित भएका जाँचहरूको सारांश।">A summary of scans saved in this browser only.</p>
+  <div class="stats">
+    <div class="stat"><strong id="totalScans">0</strong><span data-en="Total URL scans" data-np="कुल लिङ्क जाँच">Total URL scans</span></div>
+    <div class="stat"><strong id="highScans">0</strong><span data-en="High-risk results" data-np="उच्च जोखिमका नतिजा">High-risk results</span></div>
+    <div class="stat"><strong id="averageRisk">0</strong><span data-en="Average risk score" data-np="औसत जोखिम स्कोर">Average risk score</span></div>
   </div>
 </section>
 
-<section class="section" id="about">
+<section class="section tools-section" id="tools">
+  <h2 data-en="Security Tools" data-np="सुरक्षा उपकरणहरू">Security Tools</h2>
+  <p data-en="Quick checks to help you recognize common online warning signs." data-np="अनलाइन ठगीका सामान्य सङ्केत चिन्न सहयोग गर्ने उपकरणहरू।">Quick checks to help you recognize common online warning signs.</p>
+  <div class="grid">
+    <div class="panel tool">
+      <h3>💬 Scam Message Checker</h3>
+      <label for="messageInput" data-en="Paste a suspicious SMS or message" data-np="शङ्कास्पद SMS वा सन्देश राख्नुहोस्">Paste a suspicious SMS or message</label>
+      <textarea id="messageInput" placeholder="Paste message here..."></textarea>
+      <button class="btn" onclick="checkMessage()">CHECK MESSAGE</button>
+      <div class="output" id="messageOutput"></div>
+    </div>
+    <div class="panel tool">
+      <h3>💼 Fake Job Offer Checker</h3>
+      <label for="jobInput" data-en="Paste a job offer or recruitment message" data-np="रोजगारी प्रस्ताव वा भर्ती सन्देश राख्नुहोस्">Paste a job offer or recruitment message</label>
+      <textarea id="jobInput" placeholder="Paste job offer here..."></textarea>
+      <button class="btn" onclick="checkJob()">CHECK JOB OFFER</button>
+      <div class="output" id="jobOutput"></div>
+    </div>
+    <div class="panel tool">
+      <h3>🔐 Password Strength Checker</h3>
+      <label for="passwordInput" data-en="Test a sample password" data-np="नमुना पासवर्ड जाँच्नुहोस्">Test a sample password</label>
+      <input id="passwordInput" type="password" placeholder="Do not use your real password">
+      <button class="btn" onclick="checkPassword()">CHECK STRENGTH</button>
+      <div class="output" id="passwordOutput"></div>
+      <p class="hint" data-en="Runs locally. Do not enter a password you actually use." data-np="यो उपकरण तपाईंको डिभाइसमा मात्र चल्छ। वास्तविक पासवर्ड नहाल्नुहोस्।">Runs locally. Do not enter a password you actually use.</p>
+    </div>
+  </div>
+</section>
 
-  <h2>Why SATYA?</h2>
+<section class="section awareness-section" id="awareness">
+  <h2 data-en="Stay Alert. Stay Safe." data-np="सचेत रहनुहोस्। सुरक्षित रहनुहोस्।">Stay Alert. Stay Safe.</h2>
+  <p data-en="Know the common digital threats affecting people in Nepal." data-np="नेपालमा देखिन सक्ने सामान्य डिजिटल जोखिमबारे जान्नुहोस्।">Know the common digital threats affecting people in Nepal.</p>
+  <div class="cards">
+    <div class="card"><h3>💼 Fake Job Offers</h3><p>Be careful with guaranteed visas, unusually high salaries and advance recruitment fees. Verify the employer and recruitment agency independently.</p></div>
+    <div class="card"><h3>🛒 Online Shopping Fraud</h3><p>Check seller identity, independent reviews, return policy and payment conditions before ordering. Be cautious of pressure to pay immediately.</p></div>
+    <div class="card"><h3>🏦 Banking Scams</h3><p>Never share OTPs, PINs or banking passwords. Contact your bank through its official app, website or phone number.</p></div>
+    <div class="card"><h3>🎁 Fake Offers</h3><p>Unexpected prizes and free gifts may be used to collect personal details or fees. Verify offers through official channels.</p></div>
+    <div class="card"><h3>📱 Account Takeover</h3><p>Use unique passwords and two-factor authentication. Never share verification codes, even with someone claiming to be support.</p></div>
+    <div class="card"><h3>🔗 Suspicious Links</h3><p>Check the actual domain carefully. Do not open unexpected links or download unknown files.</p></div>
+  </div>
+</section>
 
-  <p>
-    SATYA aims to make digital trust accessible to everyone.
-    Our mission is to help students, families, shoppers and
-    foreign employment seekers make safer online decisions.
-  </p>
+<section class="section" id="history">
+  <h2 data-en="📊 Scan History" data-np="📊 जाँच इतिहास">📊 Scan History</h2>
+  <p data-en="Recent URL scans stored in this browser." data-np="यस ब्राउजरमा सुरक्षित पछिल्ला लिङ्क जाँचहरू।">Recent URL scans stored in this browser.</p>
+  <div class="panel" style="max-width:900px;margin:22px auto">
+    <div class="actions">
+      <button class="small-btn" onclick="exportHistory()">EXPORT HISTORY</button>
+      <button class="small-btn" onclick="clearHistory()">CLEAR HISTORY</button>
+    </div>
+    <div id="historyList" style="margin-top:15px"></div>
+  </div>
+</section>
 
+<section class="section">
+  <h2 data-en="Why SATYA?" data-np="SATYA किन?">Why SATYA?</h2>
+  <p data-en="SATYA aims to make digital trust accessible to everyone. Our mission is to help students, families, shoppers and foreign employment seekers make safer online decisions." data-np="SATYA को उद्देश्य सबैका लागि डिजिटल सुरक्षा र सचेतना सहज बनाउनु हो। विद्यार्थी, परिवार, उपभोक्ता र वैदेशिक रोजगारी खोज्ने व्यक्तिलाई सुरक्षित निर्णय गर्न सहयोग गर्नु हाम्रो लक्ष्य हो।">SATYA aims to make digital trust accessible to everyone. Our mission is to help students, families, shoppers and foreign employment seekers make safer online decisions.</p>
 </section>
 
 <footer>
-
   <p>© 2026 SATYA | Digital Trust for Nepal 🇳🇵</p>
-
-  <p style="margin-top:8px">
-    Think Before You Trust.
-  </p>
-
+  <p>Think Before You Trust.</p>
+  <p class="hint">Demo project — not a substitute for professional cybersecurity analysis.</p>
 </footer>
+
 <script>
-function scanURL() {
-    const input = document.getElementById("urlInput").value.trim();
-    const result = document.getElementById("result");
+"use strict";
 
-    if (!input) {
-        alert("Please enter a website URL.");
-        return;
-    }
+const STORAGE_KEY = "satya_scan_history_v1";
+let lastReport = null;
+let language = "en";
 
-    let url;
-
-    try {
-        const address = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(input)
-            ? input
-            : "https://" + input;
-
-        url = new URL(address);
-
-        if (url.protocol !== "http:" && url.protocol !== "https:") {
-            throw new Error("Invalid protocol");
-        }
-    } catch (error) {
-        alert("Please enter a valid website URL.");
-        return;
-    }
-
-    let risk = 0;
-    const reasons = [];
-
-    const hostname = url.hostname.toLowerCase();
-    const fullURL = url.href.toLowerCase();
-
-    // HTTPS CHECK
-    if (url.protocol !== "https:") {
-        risk += 20;
-        reasons.push("Website does not use HTTPS encryption.");
-    }
-
-    // IP ADDRESS CHECK
-    const ipPattern = /^(\d{1,3}\.){3}\d{1,3}$/;
-
-    if (ipPattern.test(hostname)) {
-        risk += 25;
-        reasons.push("Website uses an IP address instead of a domain name.");
-    }
-
-    // PUNYCODE CHECK
-    if (hostname.includes("xn--")) {
-        risk += 20;
-        reasons.push("Website contains a potentially misleading internationalized domain.");
-    }
-
-    // SHORT URL CHECK
-    const shorteners = [
-        "bit.ly",
-        "tinyurl.com",
-        "t.co",
-        "is.gd",
-        "cutt.ly",
-        "rb.gy",
-        "shorturl.at"
-    ];
-
-    if (shorteners.includes(hostname)) {
-        risk += 20;
-        reasons.push("URL uses a shortened link that hides the destination.");
-    }
-
-    // SUSPICIOUS KEYWORDS
-    const keywords = [
-        "login",
-        "verify",
-        "account",
-        "update",
-        "password",
-        "wallet",
-        "banking",
-        "free",
-        "prize",
-        "bonus"
-    ];
-
-    const foundKeywords = keywords.filter(word =>
-        fullURL.includes(word)
-    );
-
-    if (foundKeywords.length > 0) {
-        risk += Math.min(foundKeywords.length * 8, 20);
-        reasons.push(
-            "URL contains potentially suspicious keywords: " +
-            foundKeywords.join(", ")
-        );
-    }
-
-    // USERNAME OR PASSWORD IN URL
-    if (url.username || url.password) {
-        risk += 25;
-        reasons.push("URL contains embedded login credentials.");
-    }
-
-    // MANY SUBDOMAINS
-    if (hostname.split(".").length > 4) {
-        risk += 15;
-        reasons.push("Website contains an unusually large number of subdomains.");
-    }
-
-    // VERY LONG URL
-    if (url.href.length > 100) {
-        risk += 10;
-        reasons.push("URL is unusually long.");
-    }
-
-    // UNUSUAL PORT
-    if (
-        url.port &&
-        url.port !== "80" &&
-        url.port !== "443"
-    ) {
-        risk += 15;
-        reasons.push("Website uses an unusual network port.");
-    }
-
-    risk = Math.min(risk, 100);
-
-    let status;
-    let recommendation;
-
-    if (risk >= 60) {
-        status = "HIGH RISK";
-        recommendation = "Avoid opening this website or sharing personal information.";
-    } else if (risk >= 30) {
-        status = "MEDIUM RISK";
-        recommendation = "Be careful. Verify this website before trusting it.";
-    } else {
-        status = "LOW RISK";
-        recommendation = "No major warning signals were detected. Still verify the website.";
-    }
-
-    // DISPLAY RESULTS
-    document.getElementById("checkedURL").textContent = url.href;
-
-    document.getElementById("score").textContent = risk + "/100";
-
-    document.getElementById("status").textContent = status;
-
-    const reasonsBox = document.getElementById("reasons");
-    reasonsBox.replaceChildren();
-
-    if (reasons.length === 0) {
-        const message = document.createElement("p");
-        message.textContent =
-            "No obvious warning signals found by the basic checks.";
-        reasonsBox.appendChild(message);
-    } else {
-        reasons.forEach(reason => {
-            const item = document.createElement("p");
-            item.textContent = "• " + reason;
-            reasonsBox.appendChild(item);
-        });
-    }
-
-    document.getElementById("advice").textContent =
-        "SATYA Recommendation: " + recommendation;
-
-    result.style.display = "block";
-
-    result.scrollIntoView({
-        behavior: "smooth"
-    });
+function getHistory(){
+  try{
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  }catch(e){ return []; }
 }
+function saveHistory(items){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0,50))); }
+  catch(e){ alert("Browser storage is unavailable. History was not saved."); }
+}
+function riskColor(score){
+  if(score >= 60) return "#ff5b5b";
+  if(score >= 30) return "#ffb84d";
+  return "#52f59a";
+}
+function scanURL(){
+  const input = document.getElementById("urlInput").value.trim();
+  if(!input){ alert("Please enter a website URL."); return; }
+
+  let url;
+  try{
+    const candidate = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(input) ? input : "https://" + input;
+    url = new URL(candidate);
+    if(!["http:","https:"].includes(url.protocol) || !url.hostname || url.username || url.password){
+      if(url.username || url.password) throw new Error("Credentials in URL");
+      throw new Error("Invalid URL");
+    }
+  }catch(e){
+    alert("Please enter a valid HTTP or HTTPS website URL. Do not include login credentials.");
+    return;
+  }
+
+  let risk = 0;
+  const reasons = [];
+  const host = url.hostname.toLowerCase();
+  const full = url.href.toLowerCase();
+  const ipPattern = /^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$/;
+
+  if(url.protocol !== "https:"){ risk += 20; reasons.push("The website uses HTTP instead of HTTPS."); }
+  if(ipPattern.test(host)){ risk += 25; reasons.push("The address uses an IP number instead of a normal domain name."); }
+  if(host.includes("xn--")){ risk += 20; reasons.push("The domain contains Punycode, which can be used in look-alike domains."); }
+
+  const shorteners = ["bit.ly","tinyurl.com","t.co","is.gd","cutt.ly","rb.gy","shorturl.at","ow.ly","rebrand.ly"];
+  if(shorteners.includes(host)){ risk += 20; reasons.push("This is a URL-shortening service, so the final destination is hidden."); }
+
+  const keywords = ["login","verify","account","update","password","wallet","banking","free","prize","bonus","urgent","confirm"];
+  const found = keywords.filter(word => full.includes(word));
+  if(found.length){ risk += Math.min(found.length * 5,20); reasons.push("The URL contains words sometimes used in deceptive links: " + found.join(", ") + "."); }
+
+  if(host.split(".").length > 4){ risk += 15; reasons.push("The domain has an unusually large number of subdomain levels."); }
+  if(url.href.length > 120){ risk += 10; reasons.push("The URL is unusually long."); }
+  if(url.port && !["80","443"].includes(url.port)){ risk += 15; reasons.push("The URL uses a non-standard port number."); }
+  if(host.includes("localhost") || host.endsWith(".invalid")){ risk += 10; reasons.push("The address appears to be a local or reserved test domain."); }
+
+  risk = Math.min(100,risk);
+  let status, recommendation;
+  if(risk >= 60){
+    status = "HIGH RISK";
+    recommendation = "Avoid opening this link. Do not enter personal details, passwords, OTPs or payment information.";
+  }else if(risk >= 30){
+    status = "MEDIUM RISK";
+    recommendation = "Be cautious. Verify the exact domain through an independent official source before interacting.";
+  }else{
+    status = "LOW RISK";
+    recommendation = "These basic checks found few warning signals. This does not prove the website is safe; verify it independently.";
+  }
+
+  const report = {url:url.href,score:risk,status,reasons,recommendation,date:new Date().toISOString()};
+  lastReport = report;
+  renderReport(report);
+
+  const history = getHistory();
+  history.unshift(report);
+  saveHistory(history);
+  renderHistory();
+  renderDashboard();
+}
+function renderReport(report){
+  document.getElementById("checkedURL").textContent = report.url;
+  document.getElementById("score").textContent = report.score;
+  document.getElementById("status").textContent = report.status;
+  const ring = document.getElementById("riskRing");
+  ring.style.setProperty("--progress", report.score + "%");
+  ring.style.setProperty("--ring-color", riskColor(report.score));
+
+  const box = document.getElementById("reasons");
+  box.replaceChildren();
+  if(!report.reasons.length){
+    const p = document.createElement("p");
+    p.textContent = "No obvious warning signals were found by these basic checks.";
+    box.appendChild(p);
+  }else{
+    report.reasons.forEach(reason=>{
+      const p=document.createElement("p");
+      p.textContent="• "+reason;
+      box.appendChild(p);
+    });
+  }
+  document.getElementById("advice").textContent = "SATYA Recommendation: " + report.recommendation;
+  document.getElementById("result").style.display="block";
+  document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function reportText(report){
+  return [
+    "SATYA — WEBSITE ANALYSIS REPORT",
+    "URL: "+report.url,
+    "Risk score: "+report.score+"/100",
+    "Status: "+report.status,
+    "Date: "+new Date(report.date).toLocaleString(),
+    "Warning signs:",
+    ...(report.reasons.length ? report.reasons.map(x=>"- "+x) : ["- No obvious warning signals found by basic checks."]),
+    "Recommendation: "+report.recommendation,
+    "",
+    "Disclaimer: Heuristic demo only. This is not proof of safety or fraud."
+  ].join("\n");
+}
+async function copyReport(){
+  if(!lastReport){alert("Scan a URL first.");return;}
+  try{await navigator.clipboard.writeText(reportText(lastReport));alert("Report copied.");}
+  catch(e){alert("Clipboard access is unavailable in this browser.");}
+}
+function downloadText(filename,content){
+  const blob=new Blob([content],{type:"text/plain;charset=utf-8"});
+  const link=document.createElement("a");
+  const objectURL=URL.createObjectURL(blob);
+  link.href=objectURL;link.download=filename;
+  document.body.appendChild(link);link.click();link.remove();
+  URL.revokeObjectURL(objectURL);
+}
+function downloadReport(){
+  if(!lastReport){alert("Scan a URL first.");return;}
+  downloadText("satya-report.txt",reportText(lastReport));
+}
+function renderHistory(){
+  const list=document.getElementById("historyList");
+  list.replaceChildren();
+  const history=getHistory();
+  if(!history.length){
+    const p=document.createElement("p");p.className="muted";
+    p.textContent="No scans yet. Your URL scans will appear here.";
+    list.appendChild(p);return;
+  }
+  history.slice(0,15).forEach(item=>{
+    const row=document.createElement("div");row.className="history-item";
+    const title=document.createElement("strong");title.textContent=item.status+" — "+item.score+"/100";
+    const url=document.createElement("div");url.textContent=item.url;
+    const date=document.createElement("small");date.textContent=new Date(item.date).toLocaleString();
+    row.append(title,url,date);list.appendChild(row);
+  });
+}
+function renderDashboard(){
+  const history=getHistory();
+  const high=history.filter(x=>x.score>=60).length;
+  const avg=history.length?Math.round(history.reduce((s,x)=>s+x.score,0)/history.length):0;
+  document.getElementById("totalScans").textContent=history.length;
+  document.getElementById("highScans").textContent=high;
+  document.getElementById("averageRisk").textContent=avg;
+}
+function exportHistory(){
+  const history=getHistory();
+  if(!history.length){alert("There is no scan history to export.");return;}
+  downloadText("satya-scan-history.json",JSON.stringify(history,null,2));
+}
+function clearHistory(){
+  if(!confirm("Delete all scan history stored in this browser?"))return;
+  localStorage.removeItem(STORAGE_KEY);
+  renderHistory();renderDashboard();
+}
+function showOutput(id,message){
+  const el=document.getElementById(id);
+  el.textContent=message;
+  el.style.display="block";
+}
+function analyzeText(text){
+  const t=text.toLowerCase();
+  const rules=[
+    {words:["otp","verification code","one time password"],label:"Requests an OTP or verification code",points:25},
+    {words:["send money","pay now","advance fee","processing fee","registration fee"],label:"Requests money or an advance payment",points:20},
+    {words:["urgent","immediately","within 24 hours","act now","account blocked"],label:"Uses urgency or pressure",points:15},
+    {words:["won a prize","you have won","lottery","free gift","claim reward"],label:"Promises a prize or unexpected reward",points:15},
+    {words:["click this link","verify your account","update your account"],label:"Asks you to follow a link or verify an account",points:15},
+    {words:["guaranteed job","guaranteed visa","no experience high salary"],label:"Makes unusually strong job or visa promises",points:20},
+    {words:["bank password","pin number","share your password"],label:"Requests sensitive account information",points:25}
+  ];
+  let score=0;const found=[];
+  rules.forEach(rule=>{
+    if(rule.words.some(word=>t.includes(word))){score+=rule.points;found.push(rule.label);}
+  });
+  return {score:Math.min(score,100),found};
+}
+function checkMessage(){
+  const text=document.getElementById("messageInput").value.trim();
+  if(!text){alert("Please paste a message first.");return;}
+  const a=analyzeText(text);
+  const level=a.score>=50?"Several strong warning signs":a.score>=20?"Some warning signs":"Few matching warning signs";
+  showOutput("messageOutput","Heuristic indicator score: "+a.score+"/100 — "+level+".\n"+
+    (a.found.length?a.found.map(x=>"• "+x).join("\n"):"No matching patterns found.")+
+    "\n\nThis is not a definitive scam detection. Verify the sender independently and never share OTPs or send money under pressure.");
+}
+function checkJob(){
+  const text=document.getElementById("jobInput").value.trim();
+  if(!text){alert("Please paste a job offer first.");return;}
+  const a=analyzeText(text);
+  const extra=["registration fee","visa fee","processing fee","training fee","security deposit","guaranteed visa","no interview","pay first"];
+  const t=text.toLowerCase();
+  const hits=extra.filter(x=>t.includes(x));
+  let msg="Job offer warning indicator score: "+a.score+"/100.\n";
+  msg+=hits.length?"Specific job-related warning phrases: "+hits.join(", ")+".\n":"No specific job-fee phrases matched the basic list.\n";
+  msg+="\nBefore proceeding, verify the employer and recruitment agency through independently found official channels. Do not pay an unverified agent. This tool cannot verify whether a job is genuine.";
+  showOutput("jobOutput",msg);
+}
+function checkPassword(){
+  const value=document.getElementById("passwordInput").value;
+  if(!value){alert("Enter a sample password.");return;}
+  let score=0;const tips=[];
+  if(value.length>=12)score++;else tips.push("Use at least 12 characters.");
+  if(/[a-z]/.test(value)&&/[A-Z]/.test(value))score++;else tips.push("Mix uppercase and lowercase letters.");
+  if(/\d/.test(value))score++;else tips.push("Include numbers.");
+  if(/[^A-Za-z0-9]/.test(value))score++;else tips.push("Include symbols.");
+  if(!/(.)\1{2,}/.test(value))score++;else tips.push("Avoid repeated characters.");
+  const common=["password","123456","qwerty","admin","letmein","nepal123"];
+  if(common.some(x=>value.toLowerCase().includes(x))) {score=Math.max(0,score-2);tips.push("Avoid common password patterns.");}
+  const label=score>=5?"Stronger sample":score>=3?"Moderate sample":"Weak sample";
+  showOutput("passwordOutput",label+" ("+score+"/5 checks passed).\n"+
+    (tips.length?tips.join("\n"):"Good result on these basic checks.")+
+    "\n\nThis simple checker runs locally and is not a full password audit.");
+  document.getElementById("passwordInput").value="";
+}
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  const light=document.body.classList.contains("light");
+  try{localStorage.setItem("satya_theme",light?"light":"dark");}catch(e){}
+}
+function toggleLanguage(){
+  language=language==="en"?"np":"en";
+  document.documentElement.lang=language==="np"?"ne":"en";
+  document.querySelectorAll("[data-en][data-np]").forEach(el=>{
+    el.textContent=el.dataset[language];
+  });
+  document.getElementById("languageButton").textContent=language==="en"?"नेपाली":"English";
+  document.getElementById("heroText").textContent=language==="en"
+    ?"Protect yourself from suspicious websites, fake job offers and online scams. Check a link before you trust it."
+    :"शङ्कास्पद वेबसाइट, नक्कली रोजगारी प्रस्ताव र अनलाइन ठगीबाट आफूलाई जोगाउनुहोस्। कुनै लिङ्क विश्वास गर्नुअघि जाँच्नुहोस्।";
+}
+document.getElementById("urlInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")scanURL();
+});
+try{
+  if(localStorage.getItem("satya_theme")==="light")document.body.classList.add("light");
+}catch(e){}
+renderHistory();
+renderDashboard();
 </script>
 </body>
 </html>
