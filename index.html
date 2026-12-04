@@ -385,298 +385,177 @@ footer {
   </p>
 
 </footer>
-
 <script>
-
 function scanURL() {
+    const input = document.getElementById("urlInput").value.trim();
+    const result = document.getElementById("result");
 
-  const input =
-    document.getElementById("urlInput").value.trim();
-
-  const result =
-    document.getElementById("result");
-
-  if (!input) {
-    alert("Please enter a website URL.");
-    return;
-  }
-
-  let url;
-
-  try {
-
-    url = new URL(
-      /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(input)
-        ? input
-        : "https://" + input
-    );
-
-    if (!["http:", "https:"].includes(url.protocol)) {
-      throw new Error("Unsupported protocol");
+    if (!input) {
+        alert("Please enter a website URL.");
+        return;
     }
 
-    if (!url.hostname.includes(".")) {
-      throw new Error("Invalid hostname");
+    let url;
+
+    try {
+        const address = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(input)
+            ? input
+            : "https://" + input;
+
+        url = new URL(address);
+
+        if (url.protocol !== "http:" && url.protocol !== "https:") {
+            throw new Error("Invalid protocol");
+        }
+    } catch (error) {
+        alert("Please enter a valid website URL.");
+        return;
     }
 
-  } catch (e) {
+    let risk = 0;
+    const reasons = [];
 
-    alert("Please enter a valid website URL.");
-    return;
+    const hostname = url.hostname.toLowerCase();
+    const fullURL = url.href.toLowerCase();
 
-  }
+    // HTTPS CHECK
+    if (url.protocol !== "https:") {
+        risk += 20;
+        reasons.push("Website does not use HTTPS encryption.");
+    }
 
-  let risk = 0;
-  let warnings = [];
-  let positives = [];
+    // IP ADDRESS CHECK
+    const ipPattern = /^(\d{1,3}\.){3}\d{1,3}$/;
 
-  const host = url.hostname.toLowerCase();
-  const full = url.href.toLowerCase();
+    if (ipPattern.test(hostname)) {
+        risk += 25;
+        reasons.push("Website uses an IP address instead of a domain name.");
+    }
 
-  // HTTPS CHECK
+    // PUNYCODE CHECK
+    if (hostname.includes("xn--")) {
+        risk += 20;
+        reasons.push("Website contains a potentially misleading internationalized domain.");
+    }
 
-  if (url.protocol === "https:") {
+    // SHORT URL CHECK
+    const shorteners = [
+        "bit.ly",
+        "tinyurl.com",
+        "t.co",
+        "is.gd",
+        "cutt.ly",
+        "rb.gy",
+        "shorturl.at"
+    ];
 
-    positives.push(
-      "HTTPS connection is used. This encrypts the connection but does not prove the site is trustworthy."
+    if (shorteners.includes(hostname)) {
+        risk += 20;
+        reasons.push("URL uses a shortened link that hides the destination.");
+    }
+
+    // SUSPICIOUS KEYWORDS
+    const keywords = [
+        "login",
+        "verify",
+        "account",
+        "update",
+        "password",
+        "wallet",
+        "banking",
+        "free",
+        "prize",
+        "bonus"
+    ];
+
+    const foundKeywords = keywords.filter(word =>
+        fullURL.includes(word)
     );
 
-  } else {
-
-    risk += 15;
-
-    warnings.push(
-      "No HTTPS encryption detected."
-    );
-
-  }
-
-  // CREDENTIAL CHECK
-
-  if (url.username || url.password) {
-
-    risk += 25;
-
-    warnings.push(
-      "The URL contains embedded login credentials."
-    );
-
-  }
-
-  // IP ADDRESS CHECK
-
-  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
-
-    risk += 25;
-
-    warnings.push(
-      "The website uses an IP address instead of a normal domain name."
-    );
-
-  }
-
-  // PUNYCODE CHECK
-
-  if (host.includes("xn--")) {
-
-    risk += 20;
-
-    warnings.push(
-      "The domain uses punycode, which can sometimes disguise lookalike characters."
-    );
-
-  }
-
-  // SHORT URL CHECK
-
-  const shorteners = [
-    "bit.ly",
-    "tinyurl.com",
-    "t.co",
-    "is.gd",
-    "cutt.ly",
-    "rb.gy",
-    "shorturl.at"
-  ];
-
-  if (shorteners.includes(host)) {
-
-    risk += 20;
-
-    warnings.push(
-      "This is a URL-shortening service, hiding the final destination."
-    );
-
-  }
-
-  // SUSPICIOUS KEYWORDS
-
-  const keywords = [
-    "login",
-    "verify",
-    "secure",
-    "update",
-    "account",
-    "banking",
-    "free-money",
-    "prize",
-    "claim",
-    "urgent",
-    "password",
-    "wallet"
-  ];
-
-  if (keywords.some(k => full.includes(k))) {
-
-    risk += 15;
-
-    warnings.push(
-      "The URL contains words commonly used in phishing or deceptive links."
-    );
-
-  }
-
-  // SUBDOMAIN CHECK
-
-  if (host.split(".").length > 4) {
-
-    risk += 15;
-
-    warnings.push(
-      "The domain has an unusually large number of subdomains."
-    );
-
-  }
-
-  // URL LENGTH CHECK
-
-  if (url.href.length > 100) {
-
-    risk += 10;
-
-    warnings.push(
-      "The URL is unusually long."
-    );
-
-  }
-
-  // PORT CHECK
-
-  if (url.port && !["80", "443"].includes(url.port)) {
-
-    risk += 10;
-
-    warnings.push(
-      "The URL uses a non-standard web port."
-    );
-
-  }
-
-  risk = Math.min(100, risk);
-
-  const trust = 100 - risk;
-
-  let label;
-  let color;
-  let recommendation;
-
-  if (risk >= 50) {
-
-    label = "HIGH RISK";
-    color = "#ff6262";
-
-    recommendation =
-      "Do not enter passwords, OTPs, banking details or make payments. Verify the website through an independent official source.";
-
-  } else if (risk >= 25) {
-
-    label = "SUSPICIOUS";
-    color = "#ffbd55";
-
-    recommendation =
-      "Be cautious. Independently verify the website and its owner before sharing information or paying.";
-
-  } else {
-
-    label = "LOW DETECTED RISK";
-    color = "#52f59a";
-
-    recommendation =
-      "No major warning signs were detected by these basic checks. This does NOT mean the website is safe. Verify it independently.";
-
-  }
-
-  // DISPLAY RESULTS
-
-  document.getElementById("checkedURL").textContent =
-    "URL: " + url.href;
-
-  document.getElementById("score").textContent =
-    trust + "/100";
-
-  document.getElementById("score").style.color =
-    color;
-
-  const status =
-    document.getElementById("status");
-
-  status.textContent = label;
-
-  status.style.color = color;
-
-  status.style.background = color + "20";
-
-  let all = warnings.map(
-    w => "⚠️ " + w
-  );
-
-  all = all.concat(
-    positives.map(p => "✓ " + p)
-  );
-
-  if (!all.length) {
-
-    all.push(
-      "No obvious warning signals found by the basic checks."
-    );
-
-  }
-
-  document.getElementById("reasons").innerHTML =
-    all.map(
-      x => "<p>" + escapeHTML(x) + "</p>"
-    ).join("");
-
-  document.getElementById("advice").textContent =
-    "SATYA Recommendation: " + recommendation;
-
-  result.style.display = "block";
-
-  result.scrollIntoView({
-    behavior: "smooth"
-  });
-
+    if (foundKeywords.length > 0) {
+        risk += Math.min(foundKeywords.length * 8, 20);
+        reasons.push(
+            "URL contains potentially suspicious keywords: " +
+            foundKeywords.join(", ")
+        );
+    }
+
+    // USERNAME OR PASSWORD IN URL
+    if (url.username || url.password) {
+        risk += 25;
+        reasons.push("URL contains embedded login credentials.");
+    }
+
+    // MANY SUBDOMAINS
+    if (hostname.split(".").length > 4) {
+        risk += 15;
+        reasons.push("Website contains an unusually large number of subdomains.");
+    }
+
+    // VERY LONG URL
+    if (url.href.length > 100) {
+        risk += 10;
+        reasons.push("URL is unusually long.");
+    }
+
+    // UNUSUAL PORT
+    if (
+        url.port &&
+        url.port !== "80" &&
+        url.port !== "443"
+    ) {
+        risk += 15;
+        reasons.push("Website uses an unusual network port.");
+    }
+
+    risk = Math.min(risk, 100);
+
+    let status;
+    let recommendation;
+
+    if (risk >= 60) {
+        status = "HIGH RISK";
+        recommendation = "Avoid opening this website or sharing personal information.";
+    } else if (risk >= 30) {
+        status = "MEDIUM RISK";
+        recommendation = "Be careful. Verify this website before trusting it.";
+    } else {
+        status = "LOW RISK";
+        recommendation = "No major warning signals were detected. Still verify the website.";
+    }
+
+    // DISPLAY RESULTS
+    document.getElementById("checkedURL").textContent = url.href;
+
+    document.getElementById("score").textContent = risk + "/100";
+
+    document.getElementById("status").textContent = status;
+
+    const reasonsBox = document.getElementById("reasons");
+    reasonsBox.replaceChildren();
+
+    if (reasons.length === 0) {
+        const message = document.createElement("p");
+        message.textContent =
+            "No obvious warning signals found by the basic checks.";
+        reasonsBox.appendChild(message);
+    } else {
+        reasons.forEach(reason => {
+            const item = document.createElement("p");
+            item.textContent = "• " + reason;
+            reasonsBox.appendChild(item);
+        });
+    }
+
+    document.getElementById("advice").textContent =
+        "SATYA Recommendation: " + recommendation;
+
+    result.style.display = "block";
+
+    result.scrollIntoView({
+        behavior: "smooth"
+    });
 }
-
-// HTML SAFETY
-
-function escapeHTML(text) {
-
-  return text.replace(/[&<>"']/g, function(c) {
-
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[c];
-
-  });
-
-}
-
 </script>
-
 </body>
 </html>
